@@ -197,23 +197,21 @@ body{
     0 8px 30px rgba(0,170,255,.06);
 }
 
-        .logo{
-    width:115px;
-    height:115px;
-
-    margin:0 auto 20px;
-
-    border-radius:50%;
-    overflow:hidden;
-
-    border:2px solid rgba(255,255,255,.18);
-
-    box-shadow:
-        0 0 25px rgba(41,121,255,.35),
-        0 0 55px rgba(41,121,255,.18),
-        inset 0 2px 10px rgba(255,255,255,.22);
-
-    animation:logoGlow 3s ease-in-out infinite;
+        .logo {
+    width: 115px;
+    height: 115px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, .18);
+    box-shadow: 0 0 25px rgba(41, 121, 255, .35), 0 0 55px rgba(41, 121, 255, .18), inset 0 2px 10px rgba(255, 255, 255, .22);
+    animation: logoGlow 3s ease-in-out infinite;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    user-drag: none;
+    -webkit-user-drag: none;
 }
 
 .logo:hover{
@@ -816,8 +814,22 @@ box-shadow:
                         <input type="checkbox" id="bypass">
                         <span class="slider"></span>
                     </label>
-                </div>
-            </div>
+</div>
+<div class="setting">
+    <span> Stability Control </span>
+    <label class="switch">
+        <input type="checkbox" id="stabilityControl">
+        <span class="slider"></span>
+    </label>
+</div>
+<div class="setting">
+    <span> Smooth Drag </span>
+    <label class="switch">
+        <input type="checkbox" id="smoothDrag">
+        <span class="slider"></span>
+    </label>
+</div>
+</div>
             <div class="card">
                 <div class="cardTitle">
                     <i class="fa-solid fa-crosshairs"></i> Aim Configuration
@@ -836,7 +848,21 @@ box-shadow:
                     </div>
                     <input type="range" id="fovRange" min="0" max="360" value="180" oninput="updateFOV()">
                 </div>
-            </div>
+<div class="rangeBox">
+    <div class="rangeValue">
+        <span> Head Tracking </span>
+        <span id="headValue"> 50% </span>
+    </div>
+    <input type="range" id="headRange" min="0" max="100" value="50" oninput="updateHead()">
+</div>
+<div class="rangeBox">
+    <div class="rangeValue">
+        <span> Sensitivity DragShot </span>
+        <span id="dragshotValue"> 80% </span>
+    </div>
+    <input type="range" id="dragshotRange" min="0" max="100" value="80" oninput="updateDragShot()">
+</div>
+</div>
             <div class="card">
                 <div class="cardTitle">
                     <i class="fa-solid fa-microchip"></i> System
@@ -970,6 +996,15 @@ box-shadow:
                 let value = document.getElementById("fovRange").value;
                 document.getElementById("fovValue").textContent = value + "°";
             }
+            function updateHead() {
+    let value = document.getElementById("headRange").value;
+    document.getElementById("headValue").textContent = value + "%";
+}
+
+function updateDragShot() {
+    let value = document.getElementById("dragshotRange").value;
+    document.getElementById("dragshotValue").textContent = value + "%";
+}
             // ENGINE VARIABLE
             let engineRunning = false;
             let typingTimer = null;
@@ -1123,43 +1158,60 @@ SYSTEM INITIALIZING...
                 }
             });
             // SAVE SETTINGS SYSTEM
-            const settingsInputs = ["easyDrag", "easyLock", "bypass"];
+            const settingsInputs = ["easyDrag", "easyLock", "bypass", "stabilityControl", "smoothDrag"];
 
-            function saveSettings() {
-                settingsInputs.forEach(id => {
-                    let input = document.getElementById(id);
-                    localStorage.setItem(id, input.checked);
-                });
-                localStorage.setItem("hsValue", document.getElementById("hsRange").value);
-                localStorage.setItem("fovValue", document.getElementById("fovRange").value);
-            }
+function saveSettings() {
+    settingsInputs.forEach(id => {
+        let input = document.getElementById(id);
+        if(input) localStorage.setItem(id, input.checked);
+    });
+    let hsRange = document.getElementById("hsRange");
+    let fovRange = document.getElementById("fovRange");
+    let headRange = document.getElementById("headRange");
+    let dragshotRange = document.getElementById("dragshotRange");
+    
+    if(hsRange) localStorage.setItem("hsValue", hsRange.value);
+    if(fovRange) localStorage.setItem("fovValue", fovRange.value);
+    if(headRange) localStorage.setItem("headValue", headRange.value);
+    if(dragshotRange) localStorage.setItem("dragshotValue", dragshotRange.value);
+}
             // LOAD SETTINGS
             function loadSettings() {
-                settingsInputs.forEach(id => {
-                    let input = document.getElementById(id);
-                    let saved = localStorage.getItem(id);
-                    if (saved !== null) {
-                        input.checked = saved === "true";
-                    }
-                });
-                let hs = localStorage.getItem("hsValue");
-                let fov = localStorage.getItem("fovValue");
-                if (hs) {
-                    document.getElementById("hsRange").value = hs;
-                    document.getElementById("hsValue").textContent = hs + "%";
-                }
-                if (fov) {
-                    document.getElementById("fovRange").value = fov;
-                    document.getElementById("fovValue").textContent = fov + "°";
-                }
-            }
+    settingsInputs.forEach(id => {
+        let input = document.getElementById(id);
+        let saved = localStorage.getItem(id);
+        if (input && saved !== null) { input.checked = saved === "true"; }
+    });
+    let hs = localStorage.getItem("hsValue");
+    let fov = localStorage.getItem("fovValue");
+    let head = localStorage.getItem("headValue");
+    let dragshot = localStorage.getItem("dragshotValue");
+    
+    if (hs) {
+        if(document.getElementById("hsRange")) document.getElementById("hsRange").value = hs;
+        if(document.getElementById("hsValue")) document.getElementById("hsValue").textContent = hs + "%";
+    }
+    if (fov) {
+        if(document.getElementById("fovRange")) document.getElementById("fovRange").value = fov;
+        if(document.getElementById("fovValue")) document.getElementById("fovValue").textContent = fov + "°";
+    }
+    if (head) {
+        if(document.getElementById("headRange")) document.getElementById("headRange").value = head;
+        if(document.getElementById("headValue")) document.getElementById("headValue").textContent = head + "%";
+    }
+    if (dragshot) {
+        if(document.getElementById("dragshotRange")) document.getElementById("dragshotRange").value = dragshot;
+        if(document.getElementById("dragshotValue")) document.getElementById("dragshotValue").textContent = dragshot + "%";
+    }
+}
             // EVENT SETTINGS
             settingsInputs.forEach(id => {
                 document.getElementById(id).addEventListener("change", saveSettings);
             });
             document.getElementById("hsRange").addEventListener("input", saveSettings);
             document.getElementById("fovRange").addEventListener("input", saveSettings);
-            loadSettings();
+if(document.getElementById("headRange")) document.getElementById("headRange").addEventListener("input", saveSettings);
+if(document.getElementById("dragshotRange")) document.getElementById("dragshotRange").addEventListener("input", saveSettings);
             // BUTTON EFFECT
             document.querySelectorAll("button").forEach(button => {
                 button.addEventListener("mousedown", () => {
