@@ -1045,30 +1045,77 @@ function openEngine() {
 function startEngineLog() {
     const log = document.getElementById("engineLog");
     const gameMenu = document.getElementById("gameMenuEngine");
-    if(log) log.textContent = "";
-    if(gameMenu) gameMenu.style.display = "none";
     
-    let iosVersion = "Unknown";
-    let iosMatch = navigator.userAgent.match(/OS (\d+[_\d]*)/);
-    if (iosMatch) { iosVersion = iosMatch.replace(/_/g, "."); }
-    
-    let deviceName = deviceEl ? deviceEl.textContent : "Unknown Device";
-    const line = "═".repeat(22);
-    
-    engineText = `\n${line}\n ZAYNIX DEVICE ENGINE\n${line}\n\nDEVICE INFORMATION\n\nDevice      : ${deviceName}\nPlatform    : ${navigator.platform}\nResolution  : ${screen.width} x ${screen.height}\nLanguage    : ${navigator.language}\niOS Version : ${iosVersion}\n\nHARDWARE SPECS\n\nRAM         : ${navigator.deviceMemory ? navigator.deviceMemory + " GB" : "Unknown"}\nCPU Core    : ${navigator.hardwareConcurrency ? navigator.hardwareConcurrency + " Core" : "Unknown"}\nTouch Point : ${navigator.maxTouchPoints || 1} Point\n\nFEATURE STATUS\n\n[✓] Smooth Drag Interface\n[✓] Touch Response Monitor\n[✓] Sensitivity Preset\n[✓] FOV Display Control\n[✓] Performance Profile\n\nSYSTEM INITIALIZING...\n\n[INFO] Reading device data...\n[INFO] Checking configuration...\n[INFO] Loading engine modules...\n[INFO] Synchronizing settings...\n[INFO] Preparing interface...\n[INFO] Finalizing process...\n\n[SUCCESS] Engine Ready\n`;
-    
+    if (log) log.textContent = "";
+    if (gameMenu) gameMenu.style.display = "none";
+
+    let ua = navigator.userAgent;
+    let deviceName = "Unknown Device";
+    let iosVersion = "-";
+
+    if (/android/i.test(ua)) {
+        let match = ua.match(/Android\s([^\s;]+)/);
+        deviceName = "Android " + (match ? match[1] : "");
+    } else if (/iPad|iPhone|iPod/.test(navigator.platform) || (/Macintosh/.test(navigator.platform) && navigator.maxTouchPoints > 1)) {
+        deviceName = "iOS Device";
+        let match = ua.match(/OS\s([\d_]+)/);
+        if (match) iosVersion = match[1].replace(/_/g, ".");
+    } else if (/Macintosh/i.test(ua)) {
+        deviceName = "Mac OS";
+    } else if (/Windows/i.test(ua)) {
+        let match = ua.match(/Windows\sNT\s([^\s;]+)/);
+        deviceName = "Windows " + (match ? match[1] : "");
+    } else if (/Linux/i.test(ua)) {
+        deviceName = "Linux OS";
+    }
+
+    const line = "=".repeat(22);
+    let engineText = `\n${line}\n ZAYNIX DEVICE ENGINE\n${line}\n\n` +
+        `DEVICE INFORMATION\n\n` +
+        `Device            : ${deviceName}\n` +
+        `Platform          : ${navigator.platform}\n` +
+        `Resolution        : ${screen.width} x ${screen.height}\n` +
+        `Language          : ${navigator.language}\n` +
+        `iOS Version       : ${iosVersion}\n\n` +
+        `HARDWARE SPECS\n\n` +
+        `RAM               : ${navigator.deviceMemory ? navigator.deviceMemory + " GB" : "Not Supported"}\n` +
+        `CPU Core          : ${navigator.hardwareConcurrency ? navigator.hardwareConcurrency + " Core" : "Unknown"}\n` +
+        `Touch Point       : ${navigator.maxTouchPoints || 1} Point\n\n` +
+        `FEATURE STATUS\n\n` +
+        `[✓] Smooth Drag Interface\n` +
+        `[✓] Touch Response Monitor\n` +
+        `[✓] Sensitivity Preset\n` +
+        `[✓] FOV Display Control\n` +
+        `[✓] Performance Profile\n\n` +
+        `SYSTEM INITIALIZING...\n\n` +
+        `[INFO] Reading device data...\n` +
+        `[INFO] Checking configuration...\n` +
+        `[INFO] Loading engine modules...\n` +
+        `[INFO] Synchronizing settings...\n` +
+        `[INFO] Preparing interface...\n` +
+        `[INFO] Finalizing process...\n\n` +
+        `[SUCCESS] Engine Ready\n`;
+
     let index = 0;
-    typingTimer = setInterval(() => {
-        if(log) {
-            log.textContent += engineText.charAt(index);
+    let charsPerTick = 3; 
+    let typingTimer = setInterval(() => {
+        if (log) {
+            for (let i = 0; i < charsPerTick; i++) {
+                if (index < engineText.length) {
+                    log.textContent += engineText.charAt(index);
+                    index++;
+                }
+            }
             log.scrollTop = log.scrollHeight;
         }
-        index++;
+        
         if (index >= engineText.length) {
             clearInterval(typingTimer);
-            setTimeout(() => { if(gameMenu) gameMenu.style.display = "block"; }, 500);
+            setTimeout(() => {
+                if (gameMenu) gameMenu.style.display = "block";
+            }, 300);
         }
-    }, 4);
+    }, 1); 
 }
 
 function openFF() { injectPhysicalFiles("freefire://"); }
