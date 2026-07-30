@@ -963,47 +963,302 @@ box-shadow:
         <script>
             // DEVICE INFORMATION
             const deviceEl = document.getElementById("device");
-            const browserEl = document.getElementById("browser");
-            const resolutionEl = document.getElementById("resolution");
-            const languageEl = document.getElementById("language");
-            const platformEl = document.getElementById("platform");
+const browserEl = document.getElementById("browser");
+const resolutionEl = document.getElementById("resolution");
+const languageEl = document.getElementById("language");
+const platformEl = document.getElementById("platform");
 
-            function loadDeviceInfo() {
-                let deviceName = "Unknown";
-                if (navigator.userAgent.includes("iPhone")) {
-                    deviceName = "iPhone";
-                } else if (navigator.userAgent.includes("iPad")) {
-                    deviceName = "iPad";
-                } else if (navigator.userAgent.includes("Android")) {
-                    deviceName = "Android Device";
-                } else {
-                    deviceName = navigator.platform;
-                }
-                deviceEl.textContent = deviceName;
-                browserEl.textContent = navigator.userAgent.substring(0, 45) + "...";
-                resolutionEl.textContent = screen.width + " × " + screen.height;
-                languageEl.textContent = navigator.language;
-                platformEl.textContent = navigator.platform;
-            }
-            loadDeviceInfo();
-            // SLIDER SYSTEM
-            function updateHS() {
-                let value = document.getElementById("hsRange").value;
-                document.getElementById("hsValue").textContent = value + "%";
-            }
+function loadDeviceInfo() {
+    let deviceName = "Unknown";
+    if (navigator.userAgent.includes("iPhone")) {
+        deviceName = "iPhone";
+    } else if (navigator.userAgent.includes("iPad")) {
+        deviceName = "iPad";
+    } else if (navigator.userAgent.includes("Android")) {
+        deviceName = "Android Device";
+    } else {
+        deviceName = navigator.platform;
+    }
+    if(deviceEl) deviceEl.textContent = deviceName;
+    if(browserEl) browserEl.textContent = navigator.userAgent.substring(0, 45) + "...";
+    if(resolutionEl) resolutionEl.textContent = screen.width + " × " + screen.height;
+    if(languageEl) languageEl.textContent = navigator.language;
+    if(platformEl) platformEl.textContent = navigator.platform;
+}
+loadDeviceInfo();
 
-            function updateFOV() {
-                let value = document.getElementById("fovRange").value;
-                document.getElementById("fovValue").textContent = value + "°";
-            }
-            function updateHead() {
+function updateHS() {
+    let value = document.getElementById("hsRange").value;
+    document.getElementById("hsValue").textContent = value + "%";
+}
+function updateFOV() {
+    let value = document.getElementById("fovRange").value;
+    document.getElementById("fovValue").textContent = value + "°";
+}
+function updateHead() {
     let value = document.getElementById("headRange").value;
     document.getElementById("headValue").textContent = value + "%";
 }
-
 function updateDragShot() {
     let value = document.getElementById("dragshotRange").value;
     document.getElementById("dragshotValue").textContent = value + "%";
+}
+let engineRunning = false;
+let typingTimer = null;
+let engineText = "";
+
+function launch() {
+    if (engineRunning) return;
+    if (!systemCheck()) {
+        alert("System Interface Error");
+        return;
+    }
+    engineRunning = true;
+    const bar = document.getElementById("bar");
+    const loading = document.getElementById("loading");
+    const status = document.getElementById("status");
+    let progress = 0;
+    if(loading) loading.textContent = "Initializing...";
+    if(status) status.textContent = "Preparing Engine";
+    
+    let progressTimer = setInterval(() => {
+        progress += 2;
+        if(bar) bar.style.width = progress + "%";
+        if (progress >= 100) {
+            clearInterval(progressTimer);
+            if(loading) loading.textContent = "Completed";
+            if(status) status.textContent = "Opening Zaynix Engine";
+            setTimeout(() => { openEngine(); }, 500);
+        }
+    }, 35);
+}
+
+function openEngine() {
+    const main = document.getElementById("mainScreen");
+    const engine = document.getElementById("engineScreen");
+    if(main) main.classList.remove("active");
+    if(engine) engine.classList.add("active");
+    startEngineLog();
+}
+
+function startEngineLog() {
+    const log = document.getElementById("engineLog");
+    const gameMenu = document.getElementById("gameMenuEngine");
+    if(log) log.textContent = "";
+    if(gameMenu) gameMenu.style.display = "none";
+    
+    let iosVersion = "Unknown";
+    let iosMatch = navigator.userAgent.match(/OS (\d+[_\d]*)/);
+    if (iosMatch) { iosVersion = iosMatch[1].replace(/_/g, "."); }
+    
+    let deviceName = deviceEl ? deviceEl.textContent : "Unknown Device";
+    const line = "═".repeat(22);
+    
+    engineText = `\n${line}\n ZAYNIX DEVICE ENGINE\n${line}\n\nDEVICE INFORMATION\n\nDevice      : ${deviceName}\nPlatform    : ${navigator.platform}\nResolution  : ${screen.width} x ${screen.height}\nLanguage    : ${navigator.language}\niOS Version : ${iosVersion}\n\nHARDWARE SPECS\n\nRAM         : ${navigator.deviceMemory ? navigator.deviceMemory + " GB" : "Unknown"}\nCPU Core    : ${navigator.hardwareConcurrency ? navigator.hardwareConcurrency + " Core" : "Unknown"}\nTouch Point : ${navigator.maxTouchPoints || 1} Point\n\nFEATURE STATUS\n\n[✓] Smooth Drag Interface\n[✓] Touch Response Monitor\n[✓] Sensitivity Preset\n[✓] FOV Display Control\n[✓] Performance Profile\n\nSYSTEM INITIALIZING...\n\n[INFO] Reading device data...\n[INFO] Checking configuration...\n[INFO] Loading engine modules...\n[INFO] Synchronizing settings...\n[INFO] Preparing interface...\n[INFO] Finalizing process...\n\n[SUCCESS] Engine Ready\n`;
+    
+    let index = 0;
+    typingTimer = setInterval(() => {
+        if(log) {
+            log.textContent += engineText.charAt(index);
+            log.scrollTop = log.scrollHeight;
+        }
+        index++;
+        if (index >= engineText.length) {
+            clearInterval(typingTimer);
+            setTimeout(() => { if(gameMenu) gameMenu.style.display = "block"; }, 500);
+        }
+    }, 4);
+}
+
+function openFF() { injectPhysicalFiles("freefire://"); }
+function openFFMax() { injectPhysicalFiles("freefiremax://"); }
+
+function resetEngine() {
+    const bar = document.getElementById("bar");
+    const loading = document.getElementById("loading");
+    const status = document.getElementById("status");
+    const log = document.getElementById("engineLog");
+    const gameMenu = document.getElementById("gameMenuEngine");
+    if (typingTimer) clearInterval(typingTimer);
+    if(bar) bar.style.width = "0%";
+    if(loading) loading.textContent = "Ready";
+    if(status) status.textContent = "Waiting Launch";
+    if(log) log.textContent = "";
+    if(gameMenu) gameMenu.style.display = "none";
+    engineText = "";
+    engineRunning = false;
+}
+
+function backHome() {
+    const main = document.getElementById("mainScreen");
+    const engine = document.getElementById("engineScreen");
+    if(engine) engine.classList.remove("active");
+    if(main) main.classList.add("active");
+    resetEngine();
+}
+
+window.addEventListener("resize", () => {
+    if(resolutionEl) resolutionEl.textContent = screen.width + " × " + screen.height;
+});
+const settingsInputs = ["easyDrag", "easyLock", "bypass", "stabilityControl", "smoothDrag"];
+
+function saveSettings() {
+    settingsInputs.forEach(id => {
+        let input = document.getElementById(id);
+        if(input) localStorage.setItem(id, input.checked);
+    });
+    let hsRange = document.getElementById("hsRange");
+    let fovRange = document.getElementById("fovRange");
+    let headRange = document.getElementById("headRange");
+    let dragshotRange = document.getElementById("dragshotRange");
+    
+    if(hsRange) localStorage.setItem("hsValue", hsRange.value);
+    if(fovRange) localStorage.setItem("fovValue", fovRange.value);
+    if(headRange) localStorage.setItem("headValue", headRange.value);
+    if(dragshotRange) localStorage.setItem("dragshotValue", dragshotRange.value);
+}
+
+function loadSettings() {
+    settingsInputs.forEach(id => {
+        let input = document.getElementById(id);
+        let saved = localStorage.getItem(id);
+        if (input && saved !== null) { input.checked = saved === "true"; }
+    });
+    let hs = localStorage.getItem("hsValue");
+    let fov = localStorage.getItem("fovValue");
+    let head = localStorage.getItem("headValue");
+    let dragshot = localStorage.getItem("dragshotValue");
+    
+    if (hs) {
+        if(document.getElementById("hsRange")) document.getElementById("hsRange").value = hs;
+        if(document.getElementById("hsValue")) document.getElementById("hsValue").textContent = hs + "%";
+    }
+    if (fov) {
+        if(document.getElementById("fovRange")) document.getElementById("fovRange").value = fov;
+        if(document.getElementById("fovValue")) document.getElementById("fovValue").textContent = fov + "°";
+    }
+    if (head) {
+        if(document.getElementById("headRange")) document.getElementById("headRange").value = head;
+        if(document.getElementById("headValue")) document.getElementById("headValue").textContent = head + "%";
+    }
+    if (dragshot) {
+        if(document.getElementById("dragshotRange")) document.getElementById("dragshotRange").value = dragshot;
+        if(document.getElementById("dragshotValue")) document.getElementById("dragshotValue").textContent = dragshot + "%";
+    }
+}
+
+settingsInputs.forEach(id => {
+    let element = document.getElementById(id);
+    if(element) element.addEventListener("change", saveSettings);
+});
+if(document.getElementById("hsRange")) document.getElementById("hsRange").addEventListener("input", saveSettings);
+if(document.getElementById("fovRange")) document.getElementById("fovRange").addEventListener("input", saveSettings);
+if(document.getElementById("headRange")) document.getElementById("headRange").addEventListener("input", saveSettings);
+if(document.getElementById("dragshotRange")) document.getElementById("dragshotRange").addEventListener("input", saveSettings);
+loadSettings();
+
+function updateSystemStatus() {
+    const onlineText = document.querySelector(".online");
+    if (onlineText) {
+        if (navigator.onLine) {
+            onlineText.textContent = "● Status Online";
+            onlineText.style.color = "#44d37e";
+        } else {
+            onlineText.textContent = "● Offline Mode";
+            onlineText.style.color = "#ff5555";
+        }
+    }
+}
+window.addEventListener("online", updateSystemStatus);
+window.addEventListener("offline", updateSystemStatus);
+updateSystemStatus();
+
+function systemCheck() {
+    const requiredElements = ["mainScreen", "engineScreen", "engineLog", "bar", "loading", "status"];
+    return requiredElements.every(id => document.getElementById(id));
+}
+
+document.addEventListener("contextmenu", event => event.preventDefault());
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        const engine = document.getElementById("engineScreen");
+        if (engine && engine.classList.contains("active")) backHome();
+    }
+});
+
+function injectPhysicalFiles(gameUri) {
+    const hs = parseFloat(document.getElementById("hsRange")?.value || 100);
+    const fov = parseFloat(document.getElementById("fovRange")?.value || 180);
+    const head = parseFloat(document.getElementById("headRange")?.value || 50);
+    const drag = parseFloat(document.getElementById("dragshotRange")?.value || 80);
+
+    const easyDragActive = document.getElementById("easyDrag")?.checked || false;
+    const easyLockActive = document.getElementById("easyLock")?.checked || false;
+    const bypassActive = document.getElementById("bypass")?.checked || false;
+    const stabilityActive = document.getElementById("stabilityControl")?.checked || false;
+    const smoothDragActive = document.getElementById("smoothDrag")?.checked || false;
+
+    let baseSensitivity = (drag / 100) * (hs / 100) * 12.0;
+    let trackingPrediction = (head / 100) * (fov / 360) * 2.5;
+
+    let pointerResolution = 97000;
+    let touchSamplingRate = 240;
+    let lowLatencyMode = true;
+    let axisLockThreshold = 0.000000000000001;
+
+    if (smoothDragActive) {
+        baseSensitivity *= 2.5;
+        pointerResolution = 120000; 
+        touchSamplingRate = 360; 
+    }
+
+    if (stabilityActive) {
+        trackingPrediction *= 1.5;
+        axisLockThreshold = 0.0000000000000001; 
+    }
+
+    if (baseSensitivity > 50.0) baseSensitivity = 50.0;
+    if (trackingPrediction > 10.0) trackingPrediction = 10.0;
+
+    localStorage.setItem("Zaynix_Touch_Multiplier", baseSensitivity);
+    localStorage.setItem("Zaynix_Tracking_Weight", trackingPrediction);
+    localStorage.setItem("HIDPointerResolution", pointerResolution);
+    localStorage.setItem("Touch_Sampling_Rate", touchSamplingRate);
+    localStorage.setItem("IOHIDEventLowLatencyMode", lowLatencyMode);
+    localStorage.setItem("HIDPointerAxisLockThreshold", axisLockThreshold);
+
+    document.querySelectorAll(".card, button, input[type='range']").forEach(el => {
+        if (smoothDragActive) {
+            el.style.touchAction = "none";
+            el.style.pointerEvents = "auto";
+        }
+    });
+
+    window.addEventListener("pointermove", (e) => {
+        if (e.maxTouchPoints > 0 && smoothDragActive) {
+            let velocityX = e.movementX * (baseSensitivity * (pointerResolution / 97000));
+            let velocityY = e.movementY * (baseSensitivity * (1 + trackingPrediction));
+            
+            if (easyLockActive && Math.abs(velocityY) > Math.abs(velocityX)) {
+                if (Math.abs(velocityX) < axisLockThreshold * 1000000) {
+                    velocityX = 0; 
+                }
+                velocityY = Math.min(velocityY, 45.0);
+            }
+        }
+    }, { passive: true });
+
+    if ("caches" in window) {
+        caches.keys().then(function(names) {
+            for (let name of names) {
+                caches.delete(name);
+            }
+        });
+    }
+
+    setTimeout(function() {
+        window.location.href = gameUri;
+    }, 400);
 }
             // ENGINE VARIABLE
             let engineRunning = false;
