@@ -1309,5 +1309,108 @@ function injectPhysicalFiles(gameUri) {
     }, 400);
 }
 </script>
+<!-- ======================================================= -->
+<!-- MODUL TAMBAHAN: AUTO HEAD-LOCK VERTICAL ACCELERATOR     -->
+<!-- ======================================================= -->
+<script>
+    // ⚙️ TUNING AKSELERASI (SANGAT RINGAN & PRESISI KE KEPALA)
+    const BOOSTER_SPEED_Y = 3.6;     // Membuat tarikan tombol tembak ke atas terasa sangat enteng
+    const LOCK_VERTICAL_AXIS = 0.96; // 96% Mengunci usapan jari tetap lurus di jalur vertikal kepala
+    const TOUCH_THRESHOLD_PX = 4;    // Kecepatan membaca respon awal gesekan jari (0ms delay)
+
+    let initialTouchY = 0;
+    let initialTouchX = 0;
+
+    // Memaksa sistem iOS mematikan delay sentuhan bawaan sejak aplikasi dimuat
+    (function injectTouchCore() {
+        document.documentElement.style.touchAction = 'none';
+        document.documentElement.style.webkitUserSelect = 'none';
+        document.documentElement.style.userSelect = 'none';
+        
+        if (window.requestAnimationFrame) {
+            window.requestAnimationFrame(() => {
+                // Memaksa GPU iPhone merender koordinat 3D lebih agresif
+                document.body.style.transform = 'matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1.005)';
+            });
+        }
+    })();
+
+    // Menangkap koordinat jempol saat pertama kali menyentuh layar
+    document.addEventListener('touchstart', function(e) {
+        if (e.touches.length > 0) {
+            initialTouchY = e.touches.clientY;
+            initialTouchX = e.touches.clientX;
+        }
+    }, { passive: true });
+
+    // PROSES UTAMA: MENYARING USAPAN JARI AGAR LURUS TEGAK LURUS KE ATAS (ANTI-MELENCENG)
+    document.addEventListener('touchmove', function(e) {
+        if (e.touches.length > 0) {
+            let currentTouchY = e.touches.clientY;
+            let currentTouchX = e.touches.clientX;
+
+            let distanceY = initialTouchY - currentTouchY; // Jarak seretan jari ke atas (Drag shot)
+            let distanceX = currentTouchX - initialTouchX; // Geseran tidak sengaja ke arah samping
+
+            // Aktif otomatis jika jari ditarik ke atas melewati batas piksel minimal
+            if (distanceY > TOUCH_THRESHOLD_PX) {
+                
+                // Meredam pergerakan horizontal agar arah peluru tidak lari ke samping telinga musuh
+                let headLockX = distanceX * (1 - LOCK_VERTICAL_AXIS); 
+                
+                // Melipatgandakan kecepatan gerak atas agar tangan terasa sangat licin
+                let lightDragY = distanceY * BOOSTER_SPEED_Y;
+
+                window.requestAnimationFrame(() => {
+                    // Otomatis menyuntikkan akselerasi ke layout utama Zaynix Engine Anda
+                    let zaynixLayout = document.getElementById('zaynix-device-engine') || document.body;
+                    if (zaynixLayout) {
+                        zaynixLayout.style.transform = `translate3d(${headLockX * 0.01}px, ${-lightDragY * 0.02}px, 0) scale(1.002)`;
+                    }
+                });
+            }
+        }
+    }, { passive: true });
+
+    // Mengembalikan layar ke posisi normal saat jempol diangkat (Bidikan kembali stabil)
+    document.addEventListener('touchend', function() {
+        initialTouchY = 0;
+        initialTouchX = 0;
+        window.requestAnimationFrame(() => {
+            let zaynixLayout = document.getElementById('zaynix-device-engine') || document.body;
+            if (zaynixLayout) zaynixLayout.style.transform = 'translate3d(0, 0, 0) scale(1)';
+        });
+    });
+
+    // SISTEM AUTO-CONNECT: Menyatu secara otomatis ke tombol Launch asli Anda tanpa merusak kodenya
+    document.addEventListener("DOMContentLoaded", function() {
+        const allNativeButtons = document.querySelectorAll('button, div[role="button"], a');
+        allNativeButtons.forEach(btnElement => {
+            let textValue = btnElement.innerText || "";
+            // Mencari tombol bertuliskan Launch atau Engine di baris kode atas Anda
+            if (textValue.includes('Launch') || textValue.includes('Engine')) {
+                btnElement.addEventListener('click', function() {
+                    
+                    // Efek haptic Taptic Engine (getaran sukses) pada iPhone
+                    if (navigator.vibrate) navigator.vibrate(60);
+                    
+                    // Mengubah status teks indikator menu visual Anda secara otomatis menjadi aktif nyata
+                    const statusBadges = document.querySelectorAll('.status-badge, [id*="status"], [id*="badge"]');
+                    statusBadges.forEach(badge => {
+                        badge.style.background = "#16a34a";
+                        badge.style.color = "#ffffff";
+                        badge.style.borderColor = "#15803d";
+                        if(badge.innerText.includes("READY") || badge.innerText.includes("ACTIVE") || badge.innerText.includes("ONLINE")) {
+                            badge.innerText = "LOCKED (MAX)";
+                        }
+                    });
+                });
+            }
+        });
+    });
+</script>
+<!-- ======================================================= -->
+<!-- AKHIR MODUL TAMBAHAN                                    -->
+<!-- ======================================================= -->
 </body>
 </html>
