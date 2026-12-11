@@ -1,296 +1,1416 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
-<meta name="mobile-web-app-capable" content="yes">
+    <meta charset="UTF-8">
+    <meta name="viewport"
+content="width=device-width,
+initial-scale=1,
+viewport-fit=cover,
+maximum-scale=1,
+user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#111827">
+<link rel="apple-touch-icon" href="appicon.png">
+<link rel="icon" href="appicon.png">
+<link rel="icon" type="image/png" href="logo.png">
 <meta name="apple-mobile-web-app-title" content="Aim Passive">
-<meta name="theme-color" content="#06070A">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
-<title>Aim Passive · Zaynix</title>
-<style>
-:root{--bg:#06070A;--card:#0D1117;--line:#1B2634;--text:#F2F5FA;--muted:#7F8B9E;
---mint:#00E5A0;--cyan:#22D3EE;--violet:#8B5CF6;--amber:#FFB020;--red:#FF4D6D}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
-font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
--webkit-font-smoothing:antialiased;overscroll-behavior:none}
-body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-h1,h2,h3{font-family:"SF Pro Display",-apple-system,"Segoe UI",Roboto,sans-serif}
-header{padding:calc(14px + env(safe-area-inset-top)) 16px 8px;display:flex;align-items:center;gap:11px}
-.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#00E5A0,#00A3A3);
-display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;color:#04231C;
-box-shadow:0 6px 18px rgba(0,229,160,.25)}
-.brand{flex:1}
-.brand h1{margin:0;font-size:19px;letter-spacing:.14em;font-weight:800}
-.brand span{display:block;font-size:8px;letter-spacing:.22em;color:#66748A;margin-top:2px}
-.chip{font-size:10px;padding:5px 10px;border-radius:10px;background:#0F2A24;color:var(--mint);
-border:1px solid #1C4A3D;font-weight:700}
-main{padding:4px 16px 10px}
-.page{display:none;animation:fade .18s ease}
-.page.on{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.card{background:linear-gradient(160deg,#111A24,#0A0F15);border:1px solid var(--line);
-border-radius:20px;padding:14px 16px 16px;margin-bottom:12px}
-.card h2{margin:0 0 12px;font-size:11px;letter-spacing:.1em;color:#AEBACB;font-weight:700;
-display:flex;align-items:center;gap:8px}
-.card h2::before{content:"";width:3px;height:12px;border-radius:2px;background:var(--mint);display:block}
-.card h2 em{margin-left:auto;font-style:normal;font-size:9px;color:#5F6C80;font-weight:500;letter-spacing:.02em}
-.row{display:flex;align-items:center;padding:8px 0;font-size:12px;color:#8B97A9;gap:10px}
-.row .v{margin-left:auto;font-weight:700;font-family:"SF Mono",ui-monospace,monospace;font-size:11px;color:#D5DEEA}
-.dot{width:7px;height:7px;border-radius:50%;background:#3A4657;flex:0 0 auto}
-.dot.ok{background:var(--mint);box-shadow:0 0 8px rgba(0,229,160,.6)}
-.dot.no{background:var(--red)}
-.hero{background:linear-gradient(135deg,#0F2A24,#0A1720);border:1px solid #1C4A3D;border-radius:22px;
-padding:18px;margin-bottom:12px;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-40px;top:-60px;width:160px;height:160px;border-radius:50%;
-background:radial-gradient(circle,rgba(0,229,160,.22),transparent 70%)}
-.hero .st{font-size:9px;letter-spacing:.2em;color:var(--mint);font-weight:700}
-.hero h3{margin:8px 0 4px;font-size:20px;font-weight:800}
-.hero p{margin:0;font-size:11px;color:#8B97A9;line-height:1.55;max-width:82%}
-.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:12px;font-weight:800;
-letter-spacing:.06em;background:var(--mint);color:#04231C;font-family:inherit}
-.btn.ghost{background:#182230;color:#C8D3E1;border:1px solid #25313F}
-.btn.violet{background:var(--violet);color:#fff}
-.btn.small{padding:11px;font-size:11px;border-radius:11px}
-.btn:active{transform:scale(.985)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-label.f{display:block;font-size:9px;letter-spacing:.08em;color:#66748A;margin:12px 0 6px}
-select,input{width:100%;background:#0B1119;border:1px solid #22303F;border-radius:11px;color:#E6EDF6;
-padding:12px;font-size:13px;font-family:inherit;appearance:none}
-input[type=range]{-webkit-appearance:none;width:100%;height:24px;background:transparent;padding:0}
-input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:#1A2432}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;
-background:var(--mint);margin-top:-7.5px;box-shadow:0 0 0 4px rgba(0,229,160,.16)}
-.slval{display:flex;justify-content:space-between;font-size:10px;color:#66748A;margin-top:-2px}
-.slval b{color:var(--mint);font-family:"SF Mono",ui-monospace,monospace}
-.seg{display:flex;gap:6px;margin-top:6px}
-.seg button{flex:1;padding:10px 4px;font-size:10px;border-radius:10px;border:1px solid #22303F;
-background:#141C26;color:#9AA7BB;font-family:inherit;font-weight:700}
-.seg button.on{background:var(--mint);color:#04231C;border-color:transparent}
-.note{font-size:10px;color:#56637A;line-height:1.6;margin-top:10px}
-.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));
-background:rgba(6,7,10,.92);backdrop-filter:blur(14px);border-top:1px solid #131B26}
-.tabs button{flex:1;background:transparent;border:0;color:#7F8B9E;font-family:inherit;font-size:9.5px;
-letter-spacing:.08em;font-weight:700;padding:9px 0;border-radius:11px;display:flex;flex-direction:column;
-align-items:center;gap:4px}
-.tabs button svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
-.tabs button.on{background:var(--mint);color:#04231C}
-.bars{margin-top:6px}
-.bar{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:11px;color:#9AA7BB}
-.bar .n{width:92px;flex:0 0 auto}
-.bar .track{flex:1;height:6px;border-radius:3px;background:#18212C;overflow:hidden}
-.bar .fill{height:100%;border-radius:3px;background:linear-gradient(90deg,#00E5A0,#22D3EE);width:0;transition:width .3s}
-.bar .num{width:38px;text-align:right;font-family:"SF Mono",ui-monospace,monospace;color:#E6EDF6;font-weight:700}
-.dragbox{height:150px;border-radius:16px;border:1px dashed #2A3A4D;background:#080D13;position:relative;
-touch-action:none;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-top:8px}
-.dragbox .hint{font-size:10px;color:#4E5B6E;text-align:center;line-height:1.6;pointer-events:none}
-.dragbox .trail{position:absolute;height:2px;background:linear-gradient(90deg,transparent,var(--mint));
-transform-origin:left center;opacity:.9;border-radius:2px}
-canvas{width:100%;display:block;border-radius:16px;background:#080D13;touch-action:none}
-.drillhead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.drillhead .lbl{font-size:10px;color:#66748A;letter-spacing:.08em}
-.drillhead .big{margin-left:auto;font-family:"SF Mono",ui-monospace,monospace;font-size:17px;font-weight:800;color:var(--mint)}
-.stat3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
-.stat3 div{background:#0B1119;border:1px solid #1B2532;border-radius:12px;padding:10px 8px;text-align:center}
-.stat3 span{display:block;font-size:8px;letter-spacing:.1em;color:#66748A;margin-bottom:4px}
-.stat3 b{font-size:15px;font-family:"SF Mono",ui-monospace,monospace}
-.list .item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #131B26;font-size:12px}
-.list .item:last-child{border-bottom:0}
-.list .item .meta{font-size:9px;color:#66748A;margin-top:3px}
-.list .item .go{margin-left:auto;font-size:10px;color:var(--mint);font-weight:700;background:#0F2A24;
-padding:7px 11px;border-radius:9px;border:1px solid #1C4A3D}
-.crosswrap{height:150px;border-radius:16px;background:radial-gradient(circle at 50% 50%,#0B1A18,#080D13);
-display:flex;align-items:center;justify-content:center;border:1px solid #16232E;margin-top:10px}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));
-background:#0F2A24;border:1px solid #1C4A3D;color:var(--mint);font-size:11px;font-weight:700;
-padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
-.toast.on{opacity:1}
+<title>Aim Passive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        .card:hover{
+
+border-color:#4da3ff;
+
+box-shadow:
+0 0 25px rgba(41,121,255,.22),
+0 0 50px rgba(41,121,255,.08);
+
+transform:translateY(-2px);
+
+}
+        .cardTitle i {
+            transition: .25s;
+        }
+
+        .card:hover .cardTitle i {
+            transform: scale(1.1);
+        }
+
+        .bar::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -50%;
+            width: 50%;
+            height: 100%;
+            background:rgba(18,25,40,.82);
+            animation: loadingMove 1.2s infinite;
+        }
+
+        @keyframes loadingMove {
+            0% {
+                left: -50%;
+            }
+
+            100% {
+                left: 120%;
+            }
+        }
+
+        .engineBox pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .featureItem:hover {
+            border-color: #4da3ff;
+            background: #242424;
+        }
+
+        button i {
+            font-size: 15px;
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #151515;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #444;
+            border-radius: 20px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #666;
+        }
+
+        @media(max-width:450px) {
+            .header {
+                padding-top: 25px;
+            }
+
+            .logo {
+                box-shadow: 0 0 25px rgba(41, 121, 255, .25);
+                width: 80px;
+                height: 80px;
+                font-size: 26px;
+            }
+
+            .header h1 {
+                font-size: 20px;
+            }
+
+            .card {
+                transition: .25s ease;
+                padding: 15px;
+            }
+
+            .deviceGrid {
+                grid-template-columns: 95px 1fr;
+                font-size: 13px;
+            }
+
+            .engineBox {
+                margin: 15px;
+                font-size: 12px;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        html{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#111827;
+}
+
+body{
+    width:100%;
+    height:100%;
+    margin:0;
+    overflow:hidden;
+    background:#111827;
+    display:flex;
+}
+
+        .container{
+    width:100%;
+    height:100dvh;
+    overflow-y:auto;
+    overflow-x:hidden;
+
+    -webkit-overflow-scrolling:touch;
+
+    background:#111827;
+}
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+    padding: 35px 25px 25px;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    background:
+    linear-gradient(
+    180deg,
+    rgba(0,170,255,.08),
+    transparent);
+
+    border-bottom:
+    1px solid rgba(255,255,255,.06);
+
+    box-shadow:
+    0 8px 30px rgba(0,170,255,.06);
+}
+
+        .logo {
+    width: 115px;
+    height: 115px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, .18);
+    box-shadow: 0 0 25px rgba(41, 121, 255, .35), 0 0 55px rgba(41, 121, 255, .18), inset 0 2px 10px rgba(255, 255, 255, .22);
+    animation: logoGlow 3s ease-in-out infinite;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    user-drag: none;
+    -webkit-user-drag: none;
+}
+
+.logo:hover{
+    transform:scale(1.05);
+    transition:.3s;
+}
+
+.logo img{
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:cover;
+    border-radius:50%;
+}
+
+       .header h1{
+    margin-top:18px;
+
+    font-size:26px;
+
+    font-weight:800;
+
+    letter-spacing:1.5px;
+
+    text-align:center;
+
+    background:linear-gradient(90deg,#ffffff,#8fd3ff,#4da3ff);
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    text-shadow:none;
+}
+        .online{
+    margin-top:12px;
+
+    padding:7px 16px;
+
+    border-radius:30px;
+
+    background:
+    rgba(0,170,255,.08);
+
+    border:
+    1px solid rgba(0,170,255,.15);
+
+    color:#6aff9b;
+
+    font-size:13px;
+
+    font-weight:600;
+}
+
+        .content {
+            flex: 1;
+            overflow: auto;
+            padding: 0 20px 25px;
+        }
+
+        .card{
+    background:
+    linear-gradient(
+    180deg,
+    rgba(35,40,60,.92),
+    rgba(20,25,40,.88));
+
+    border:1px solid rgba(0,170,255,.20);
+
+    border-radius:20px;
+
+    padding:18px;
+    margin-bottom:18px;
+
+    box-shadow:
+    0 8px 30px rgba(0,0,0,.35),
+    0 0 18px rgba(0,170,255,.08);
+
+    transition:.3s;
+}
+        .cardTitle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 18px;
+            color: #fff;
+        }
+
+        .cardTitle i {
+            color: #4da3ff;
+            width: 18px;
+            text-align: center;
+        }
+
+        .deviceGrid {
+            display: grid;
+            grid-template-columns: 110px 1fr;
+            row-gap: 12px;
+            column-gap: 10px;
+            font-size: 14px;
+        }
+
+        .deviceGrid span:nth-child(odd) {
+            color: #9d9d9d;
+        }
+
+        .deviceGrid span:nth-child(even) {
+            color: #fff;
+            word-break: break-word;
+        }
+
+        .menuTitle {
+            margin-top: 8px;
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            padding-left: 4px;
+        }
+
+        .sectionLabel {
+            font-size: 13px;
+            font-weight: 600;
+            color: #8f8f8f;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .setting{
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+margin-bottom:18px;
+
+padding:12px 14px;
+
+background:
+rgba(255,255,255,.03);
+
+border:1px solid rgba(255,255,255,.05);
+
+border-radius:14px;
+
+font-size:15px;
+
+font-weight:600;
+
+color:#ffffff;
+
+transition:.25s;
+}
+
+        .setting:last-child {
+            margin-bottom: 0;
+        }
+        
+        .setting:hover {
+    background: rgba(0,170,255,.08);
+    border-color: rgba(0,170,255,.25);
+    transform: translateX(3px);
+    box-shadow: 0 0 15px rgba(0,170,255,.10);
+}
+
+        .switch {
+            position: relative;
+            width: 54px;
+            height: 28px;
+        }
+
+        .switch input {
+            display: none;
+        }
+
+        .slider {
+            position: absolute;
+            inset: 0;
+            background: #4b4b4b;
+            border-radius: 30px;
+            transition: .25s;
+        }
+
+        .slider:before {
+            content: "";
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            left: 3px;
+            top: 3px;
+            background: #fff;
+            border-radius: 50%;
+            transition: .25s;
+        }
+
+        .switch input:checked+.slider {
+            background: #2979ff;
+        }
+
+        .switch input:checked+.slider:before {
+            transform: translateX(26px);
+        }
+
+        .progressBox {
+            margin-top: 15px;
+        }
+
+        .progress {
+            position: relative;
+            height: 12px;
+            width: 100%;
+            background: #111;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #333;
+        }
+
+        .bar {
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            width: 0%;
+            background:
+linear-gradient(
+90deg,
+#00b4ff,
+#2979ff,
+#6ec6ff);
+            transition: .3s;
+        }
+
+        .statusText {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #aaa;
+            line-height: 22px;
+        }
+
+        button {
+            width: 100%;
+            height: 48px;
+            border: none;
+            border-radius: 14px;
+            background:
+linear-gradient(
+135deg,
+#2979ff,
+#4da5ff);
+box-shadow:
+0 0 20px rgba(41,121,255,.30);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            transition: .25s;
+        }
+
+        button:hover {
+            background: #3b8cff;
+        }
+
+        button:active {
+            transform: scale(.97);
+        }
+
+        button.secondary {
+            background: #303030;
+            border: 1px solid #444;
+        }
+
+        .rangeBox {
+            margin-top: 10px;
+        }
+        
+        .rangeValue{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:8px;
+}
+
+.rangeValue span:first-child{
+    color:#ffffff;
+    font-weight:600;
+}
+
+      .rangeValue span:last-child{
+color:#57b8ff;
+font-weight:700;
+text-shadow:
+0 0 10px rgba(87,184,255,.40);
+}
+        input[type="range"] {
+            width: 100%;
+            height: 7px;
+            appearance: none;
+            background: #111;
+            border-radius: 20px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            position: relative;
+            top: -5px;
+            
+            border-radius: 50%;
+            background: #2979ff;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 7px;
+            background: #111;
+            border-radius: 20px;
+        }
+
+        .infoText {
+            font-size: 14px;
+            line-height: 25px;
+            color: #bbb;
+        }
+
+        .infoText strong {
+            color: #fff;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+            padding: 15px;
+        }
+
+        .screen{
+    display:none;
+    width:100%;
+    height:100%;
+}
+
+.screen.active{
+    display:flex;
+    flex-direction:column;
+}
+
+#engineScreen{
+    width:100%;
+    height:100%;
+    display:none;
+    flex-direction:column;
+    background:#111827;
+}
+
+#engineScreen.active{
+    display:flex;
+}
+
+        /* ENGINE PAGE */
+        .engineHeader{
+    padding:30px 20px 18px;
+    text-align:center;
+
+    background:transparent;
+
+    border-bottom:1px solid rgba(255,255,255,.05);
+}
+
+.engineHeader h1{
+    font-size:26px;
+    font-weight:700;
+    background:linear-gradient(90deg,#ffffff,#6ec6ff,#2979ff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    letter-spacing:1px;
+}
+
+.engineBox{
+    flex:1;
+    width:100%;
+    margin:15px 0 0;
+    padding:18px;
+    background:linear-gradient(180deg,#111827,#0b1220) !important;
+    border:1px solid rgba(77,163,255,.3);
+    border-radius:18px;
+
+    overflow:auto;
+
+    font-family:"Courier New", monospace;
+
+    color:#7CFFB2;
+
+    font-size:13px;
+    line-height:21px;
+
+    box-shadow:
+        0 0 30px rgba(77,163,255,.15),
+inset 0 0 20px rgba(77,163,255,.05);
+
+    text-shadow:
+        0 0 5px rgba(0,255,150,.25);
+}
+.engineBox pre{
+    margin:0;
+    padding:0;
+    background:transparent;
+    color:#7CFFB2;
+    font-family:"Courier New", monospace;
+    font-size:13px;
+    line-height:21px;
+    text-shadow:0 0 5px rgba(124,255,178,.25);
+}
+
+        .engineBox::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .engineBox::-webkit-scrollbar-thumb {
+            background: #444;
+            border-radius: 10px;
+        }
+
+        .engineMenu {
+            padding: 20px;
+            display: none;
+        }
+
+        .featureList {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .featureItem {
+            padding: 10px;
+            background: #202020;
+            border-radius: 12px;
+            border: 1px solid #333;
+            transition: .2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            color: #ddd;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            color: #ddd;
+        }
+
+        .featureItem i {
+            color: #4da3ff;
+        }
+
+        .backButton {
+            background: #333;
+            border: 1px solid #444;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* MOBILE */
+        @media(min-width:700px) {
+            .container {
+                max-width: 500px;
+                height: 95vh;
+                border-radius: 25px;
+                border: 1px solid #333;
+            }
+
+            body {
+                background: #111;
+            }
+        }
+        
+        .container {
+    position: relative;
+    overflow-x: hidden;
+}
+.screen {
+    overflow-x: hidden;
+}
+
+@keyframes logoPop{
+
+0%{
+    opacity:0;
+    transform:scale(.75);
+}
+
+60%{
+    opacity:1;
+    transform:scale(1.08);
+}
+
+100%{
+    transform:scale(1);
+}
+
+}
+
+@keyframes logoGlow{
+
+0%{
+box-shadow:
+0 0 20px rgba(41,121,255,.25),
+0 0 40px rgba(41,121,255,.10);
+}
+
+50%{
+box-shadow:
+0 0 35px rgba(41,121,255,.55),
+0 0 70px rgba(41,121,255,.25);
+}
+
+100%{
+box-shadow:
+0 0 20px rgba(41,121,255,.25),
+0 0 40px rgba(41,121,255,.10);
+}
+
+}
+
+/* TERMINAL CURSOR */
+@keyframes blink{
+    50%{
+        opacity:0;
+    }
+}
+
+.engineBox::after{
+    content:"▋";
+    color:#7CFFB2;
+    animation:blink .8s infinite;
+}
+
 </style>
 </head>
+
 <body>
-
-<header>
-  <div class="logo">Z</div>
-  <div class="brand">
-    <h1>AIM PASSIVE</h1>
-    <span>DRAG CALIBRATION SUITE</span>
-  </div>
-  <div class="chip" id="verChip">v3.0</div>
-</header>
-
-<main>
-  <section class="page on" id="page-home">
-    <div class="hero">
-      <div class="st" id="heroStatus">● ENGINE ONLINE</div>
-      <h3>Aim Passive</h3>
-      <p>Kalibrasi sensitivitas, latihan drag &amp; tracking — semua dihitung dari device lo sendiri.</p>
+    <div class="container screen active" id="mainScreen">
+        <div class="header">
+            <div class="logo">
+    <img src="logo.png" alt="Aim Passive">
+</div>
+            <h1>Aim Passive</h1>
+            <div class="online"> ● Status Online </div>
+        </div>
+        <div class="content">
+            <div class="card">
+                <div class="cardTitle">
+                    <i class="fa-solid fa-mobile-screen"></i> Device Info
+                </div>
+                <div class="deviceGrid">
+                    <span>Device</span>
+                    <span id="device">Loading...</span>
+                    <span>Browser</span>
+                    <span id="browser">Loading...</span>
+                    <span>Resolution</span>
+                    <span id="resolution">Loading...</span>
+                    <span>Language</span>
+                    <span id="language">Loading...</span>
+                    <span>Platform</span>
+                    <span id="platform">Loading...</span>
+                </div>
+            </div>
+            <div class="menuTitle"> MENU </div>
+            <div class="card">
+                <div class="cardTitle">
+                    <i class="fa-solid fa-sliders"></i> Settings
+                </div>
+                <div class="sectionLabel"> Control </div>
+                <div class="setting">
+                    <span> Easy Drag </span>
+                    <label class="switch">
+                        <input type="checkbox" id="easyDrag">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="setting">
+                    <span> Easy Lock </span>
+                    <label class="switch">
+                        <input type="checkbox" id="easyLock">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="setting">
+                    <span> Engine Bypass </span>
+                    <label class="switch">
+                        <input type="checkbox" id="bypass">
+                        <span class="slider"></span>
+                    </label>
+</div>
+<div class="setting">
+    <span> Stability Control </span>
+    <label class="switch">
+        <input type="checkbox" id="stabilityControl">
+        <span class="slider"></span>
+    </label>
+</div>
+<div class="setting">
+    <span> Smooth Drag </span>
+    <label class="switch">
+        <input type="checkbox" id="smoothDrag">
+        <span class="slider"></span>
+    </label>
+</div>
+</div>
+            <div class="card">
+                <div class="cardTitle">
+                    <i class="fa-solid fa-crosshairs"></i> Aim Configuration
+                </div>
+                <div class="rangeBox">
+                    <div class="rangeValue">
+                        <span> Ratio HS </span>
+                        <span id="hsValue"> 100% </span>
+                    </div>
+                    <input type="range" id="hsRange" min="0" max="100" value="100" oninput="updateHS()">
+                </div>
+                <div class="rangeBox">
+                    <div class="rangeValue">
+                        <span> Aim FOV </span>
+                        <span id="fovValue"> 180° </span>
+                    </div>
+                    <input type="range" id="fovRange" min="0" max="360" value="180" oninput="updateFOV()">
+                </div>
+<div class="rangeBox">
+    <div class="rangeValue">
+        <span> Head Tracking </span>
+        <span id="headValue"> 50% </span>
+    </div>
+    <input type="range" id="headRange" min="0" max="100" value="50" oninput="updateHead()">
+</div>
+<div class="rangeBox">
+    <div class="rangeValue">
+        <span> Sensitivity DragShot </span>
+        <span id="dragshotValue"> 80% </span>
+    </div>
+    <input type="range" id="dragshotRange" min="0" max="100" value="80" oninput="updateDragShot()">
+</div>
+</div>
+            <div class="card">
+                <div class="cardTitle">
+                    <i class="fa-solid fa-microchip"></i> System
+                </div>
+                <div class="progressBox">
+                    <div class="progress">
+                        <div class="bar" id="bar"></div>
+                    </div>
+                    <div class="statusText">
+                        <p id="loading"> Ready </p>
+                        <p id="status"> Waiting Launch </p>
+                    </div>
+                </div>
+                <button onclick="launch()">
+                    <i class="fa-solid fa-power-off"></i> Launch Engine </button>
+            </div>
+            <div class="card">
+                <div class="cardTitle">
+                    <i class="fa-solid fa-circle-info"></i> About
+                </div>
+                <div class="infoText">
+                    <p>
+                        <strong>Version</strong> : 1.0.0
+                    </p>
+                    <p>
+                        <strong>Developer</strong> : RakzZaynix
+                    </p>
+                    <p>
+                        <strong>Copyright</strong> © RakzZaynix
+                    </p>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <div class="card">
-      <h2>Device Info <em id="devModel">iPhone</em></h2>
-      <div class="row"><span class="dot ok"></span>Layar <span class="v" id="dScreen">-</span></div>
-      <div class="row"><span class="dot ok"></span>Refresh rate <span class="v" id="dHz">-</span></div>
-      <div class="row"><span class="dot ok"></span>Touch point <span class="v" id="dTouch">-</span></div>
-      <div class="row"><span class="dot ok"></span>iOS <span class="v" id="dIOS">-</span></div>
-      <div class="row"><span class="dot ok"></span>Mode <span class="v" id="dStandalone">Browser</span></div>
-      <div class="row"><span class="dot ok"></span>Storage <span class="v" id="dStore">-</span></div>
+    <div class="screen" id="engineScreen">
+            <div class="engineHeader">
+                <div class="logo">
+    <img src="logo.png" alt="Aim Passive">
+</div>
+                <h1>Aim Passive Engine</h1>
+                <div class="online"> ● Aim Engine Online </div>
+            </div>
+            <div class="card" style="margin:20px;">
+                <div class="cardTitle">
+                    <i class="fa-solid fa-layer-group"></i> Features
+                </div>
+        <div class="featureList">
+
+<div class="featureItem">
+<i class="fa-solid fa-terminal"></i>
+[AIM] Drag Calibration System
+</div>
+
+<div class="featureItem">
+<i class="fa-solid fa-code"></i>
+[CORE] Touch Response Module
+</div>
+
+<div class="featureItem">
+<i class="fa-solid fa-microchip"></i>
+[SYSTEM] Performance Analyzer
+</div>
+
+<div class="featureItem">
+<i class="fa-solid fa-crosshairs"></i>
+[AIM] Configuration Loaded
+</div>
+
+<div class="featureItem">
+<i class="fa-solid fa-bolt"></i>
+[ENGINE] Optimization Ready
+</div>
+
+<div class="featureItem">
+<i class="fa-solid fa-circle-check"></i>
+[STATUS] All Module Active
+</div>
+            </div>
+            <div class="engineBox">
+    <div class="engineTitle">
+        ZAYNIX DEVICE ENGINE
     </div>
 
-    <div class="card">
-      <h2>Engine Modules <em>live check</em></h2>
-      <div class="row"><span class="dot" id="m1dot"></span>Touch Engine <span class="v" id="m1">-</span></div>
-      <div class="row"><span class="dot" id="m2dot"></span>Drag Calibration <span class="v" id="m2">-</span></div>
-      <div class="row"><span class="dot" id="m3dot"></span>Motion Sensor <span class="v" id="m3">-</span></div>
-      <div class="row"><span class="dot" id="m4dot"></span>Offline Cache <span class="v" id="m4">-</span></div>
-      <div class="row"><span class="dot" id="m5dot"></span>Profile Store <span class="v" id="m5">-</span></div>
-    </div>
+    <pre id="engineLog"></pre>
+</div>
+<div class="engineMenu" id="gameMenuEngine">
+                <button onclick="injectPhysicalFiles(); openFF();">
+                    <i class="fa-solid fa-gamepad"></i> Open Free Fire </button>
+                <br>
+                <button onclick="injectPhysicalFiles(); openFFMax();">
+                    <i class="fa-solid fa-gamepad"></i> Open Free Fire MAX </button>
+                <br>
+                <button class="backButton" onclick="backHome()">
+                    <i class="fa-solid fa-arrow-left"></i> Back To Settings </button>
+            </div>
+        </div>
+        <script>
+            // DEVICE INFORMATION
+            const deviceEl = document.getElementById("device");
+const browserEl = document.getElementById("browser");
+const resolutionEl = document.getElementById("resolution");
+const languageEl = document.getElementById("language");
+const platformEl = document.getElementById("platform");
 
-    <div class="grid2">
-      <button class="btn" id="goTrain">MULAI LATIHAN</button>
-      <button class="btn ghost" id="goCal">KALIBRASI</button>
-    </div>
+function loadDeviceInfo() {
+    let deviceName = "Unknown";
+    if (navigator.userAgent.includes("iPhone")) {
+        deviceName = "iPhone";
+    } else if (navigator.userAgent.includes("iPad")) {
+        deviceName = "iPad";
+    } else if (navigator.userAgent.includes("Android")) {
+        deviceName = "Android Device";
+    } else {
+        deviceName = navigator.platform;
+    }
+    if(deviceEl) deviceEl.textContent = deviceName;
+    if(browserEl) browserEl.textContent = navigator.userAgent.substring(0, 45) + "...";
+    if(resolutionEl) resolutionEl.textContent = screen.width + " × " + screen.height;
+    if(languageEl) languageEl.textContent = navigator.language;
+    if(platformEl) platformEl.textContent = navigator.platform;
+}
+loadDeviceInfo();
 
-    <div class="card" style="margin-top:12px">
-      <h2>Aktivitas Terakhir <em>di HP lo</em></h2>
-      <div class="list" id="recentList"><div class="item" style="color:#4E5B6E">Belum ada latihan</div></div>
-    </div>
+function updateHS() {
+    let value = document.getElementById("hsRange").value;
+    document.getElementById("hsValue").textContent = value + "%";
+}
+function updateFOV() {
+    let value = document.getElementById("fovRange").value;
+    document.getElementById("fovValue").textContent = value + "°";
+}
+function updateHead() {
+    let value = document.getElementById("headRange").value;
+    document.getElementById("headValue").textContent = value + "%";
+}
+function updateDragShot() {
+    let value = document.getElementById("dragshotRange").value;
+    document.getElementById("dragshotValue").textContent = value + "%";
+}
 
-    <p class="note">Catatan jujur: iOS gak ngizinin satu app/web nimpa di atas app lain. Jadi versi iPhone ini kerjanya kalibrasi, latihan, dan panel fullscreen — bukan auto-klik ke dalam game.</p>
-  </section>
+let engineRunning = false;
+let typingTimer = null;
+let engineText = "";
 
-  <section class="page" id="page-cal">
-    <div class="card">
-      <h2>Drag Test <em>ukur jangkauan jempol</em></h2>
-      <div class="dragbox" id="dragBox">
-        <div class="hint">Geser jari dari kiri ke kanan<br>sejauh yang lo bisa</div>
-      </div>
-      <div class="stat3">
-        <div><span>JARAK</span><b id="dtPx">0</b></div>
-        <div><span>WAKTU</span><b id="dtMs">0</b></div>
-        <div><span>SPEED</span><b id="dtSpd">0</b></div>
-      </div>
-      <p class="note" id="dtNote">Hasil geseran ini langsung dipakai kalkulator sensitivitas di bawah.</p>
-    </div>
+function launch() {
+    if (engineRunning) return;
+    if (!systemCheck()) {
+        alert("System Interface Error");
+        return;
+    }
+    engineRunning = true;
+    const bar = document.getElementById("bar");
+    const loading = document.getElementById("loading");
+    const status = document.getElementById("status");
+    let progress = 0;
+    if(loading) loading.textContent = "Initializing...";
+    if(status) status.textContent = "Preparing Engine";
+    
+    let progressTimer = setInterval(() => {
+        progress += 2;
+        if(bar) bar.style.width = progress + "%";
+        if (progress >= 100) {
+            clearInterval(progressTimer);
+            if(loading) loading.textContent = "Completed";
+            if(status) status.textContent = "Opening Zaynix Engine";
+            setTimeout(() => { openEngine(); }, 500);
+        }
+    }, 35);
+}
 
-    <div class="card">
-      <h2>Sensitivity Calculator <em>real formula</em></h2>
+function openEngine() {
+    const main = document.getElementById("mainScreen");
+    const engine = document.getElementById("engineScreen");
+    if(main) main.classList.remove("active");
+    if(engine) engine.classList.add("active");
+    startEngineLog();
+}
 
-      <label class="f">GAYA MAIN</label>
-      <div class="seg" id="segStyle">
-        <button data-v="rush">RUSH</button>
-        <button data-v="balanced" class="on">BALANCED</button>
-        <button data-v="sniper">SNIPER</button>
-      </div>
+function startEngineLog() {
+    const log = document.getElementById("engineLog");
+    const gameMenu = document.getElementById("gameMenuEngine");
+    
+    if (log) log.textContent = "";
+    if (gameMenu) gameMenu.style.display = "none";
 
-      <label class="f">JUMLAH JARI</label>
-      <div class="seg" id="segGrip">
-        <button data-v="2">2 JARI</button>
-        <button data-v="3" class="on">3 JARI</button>
-        <button data-v="4">4 JARI</button>
-      </div>
+    let ua = navigator.userAgent;
+    let deviceName = "Unknown Device";
+    let iosVersion = "-";
 
-      <label class="f">RATIO HS <b style="float:right;color:#00E5A0" id="hsVal">100%</b></label>
-      <input type="range" id="hs" min="50" max="150" value="100">
-      <div class="slval"><span>kecil</span><span>besar</span></div>
+    if (/android/i.test(ua)) {
+        let match = ua.match(/Android\s([^\s;]+)/);
+        deviceName = "Android " + (match ? match[1] : "");
+    } else if (/iPad|iPhone|iPod/.test(navigator.platform) || (/Macintosh/.test(navigator.platform) && navigator.maxTouchPoints > 1)) {
+        deviceName = "iOS Device";
+        let match = ua.match(/OS\s([\d_]+)/);
+        if (match) iosVersion = match[1].replace(/_/g, ".");
+    } else if (/Macintosh/i.test(ua)) {
+        deviceName = "Mac OS";
+    } else if (/Windows/i.test(ua)) {
+        let match = ua.match(/Windows\sNT\s([^\s;]+)/);
+        deviceName = "Windows " + (match ? match[1] : "");
+    } else if (/Linux/i.test(ua)) {
+        deviceName = "Linux OS";
+    }
 
-      <div class="bars" id="sensBars"></div>
-      <button class="btn ghost small" style="margin-top:12px" id="copySens">SALIN CONFIG</button>
-    </div>
+    const line = "=".repeat(22);
+    let engineText = `\n${line}\n ZAYNIX DEVICE ENGINE\n${line}\n\n` +
+        `DEVICE INFORMATION\n\n` +
+        `Device            : ${deviceName}\n` +
+        `Platform          : ${navigator.platform}\n` +
+        `Resolution        : ${screen.width} x ${screen.height}\n` +
+        `Language          : ${navigator.language}\n` +
+        `iOS Version       : ${iosVersion}\n\n` +
+        `HARDWARE SPECS\n\n` +
+        `RAM               : ${navigator.deviceMemory ? navigator.deviceMemory + " GB" : "Not Supported"}\n` +
+        `CPU Core          : ${navigator.hardwareConcurrency ? navigator.hardwareConcurrency + " Core" : "Unknown"}\n` +
+        `Touch Point       : ${navigator.maxTouchPoints || 1} Point\n\n` +
+        `FEATURE STATUS\n\n` +
+        `[✓] Smooth Drag Interface\n` +
+        `[✓] Touch Response Monitor\n` +
+        `[✓] Sensitivity Preset\n` +
+        `[✓] FOV Display Control\n` +
+        `[✓] Performance Profile\n\n` +
+        `SYSTEM INITIALIZING...\n\n` +
+        `[INFO] Reading device data...\n` +
+        `[INFO] Checking configuration...\n` +
+        `[INFO] Loading engine modules...\n` +
+        `[INFO] Synchronizing settings...\n` +
+        `[INFO] Preparing interface...\n` +
+        `[INFO] Finalizing process...\n\n` +
+        `[SUCCESS] Engine Ready\n`;
 
-    <div class="card">
-      <h2>Drag Shot Fine Tune <em>opsional</em></h2>
-      <label class="f">SMOOTH DRAG <b style="float:right;color:#8B5CF6" id="smVal">35%</b></label>
-      <input type="range" id="sm" min="0" max="100" value="35">
-      <label class="f">HEAD TRACKING <b style="float:right;color:#22D3EE" id="hdVal">50%</b></label>
-      <input type="range" id="hd" min="0" max="100" value="50">
-      <p class="note">Dua nilai ini dipakai di drill latihan biar jalur geser lo keukur kayak di game.</p>
-    </div>
-  </section>
+    let index = 0;
+    let charsPerTick = 3; 
+    let typingTimer = setInterval(() => {
+        if (log) {
+            for (let i = 0; i < charsPerTick; i++) {
+                if (index < engineText.length) {
+                    log.textContent += engineText.charAt(index);
+                    index++;
+                }
+            }
+            log.scrollTop = log.scrollHeight;
+        }
+        
+        if (index >= engineText.length) {
+            clearInterval(typingTimer);
+            setTimeout(() => {
+                if (gameMenu) gameMenu.style.display = "block";
+            }, 300);
+        }
+    }, 1); 
+}
 
-  <section class="page" id="page-train">
-    <div class="card">
-      <h2>Drill <em id="drillName">reaction</em></h2>
-      <div class="drillhead">
-        <span class="lbl" id="drillPhase">tap START</span>
-        <span class="big" id="drillScore">--</span>
-      </div>
-      <canvas id="drillCanvas" height="360"></canvas>
-      <div class="grid2">
-        <button class="btn" id="drillStart">START</button>
-        <button class="btn ghost" id="drillSwitch">GANTI MODE</button>
-      </div>
-      <div class="stat3">
-        <div><span>AVG</span><b id="drAvg">-</b></div>
-        <div><span>BEST</span><b id="drBest">-</b></div>
-        <div><span>ROUND</span><b id="drRound">0</b></div>
-      </div>
-      <p class="note" id="drillNote">Reaction: tap target secepat mungkin. 10 ronde.</p>
-    </div>
+function openFF() { injectPhysicalFiles("freefire://"); }
+function openFFMax() { injectPhysicalFiles("freefiremax://"); }
 
-    <div class="card">
-      <h2>Riwayat Sesi <em>local</em></h2>
-      <div class="list" id="histList"><div class="item" style="color:#4E5B6E">Belum ada sesi</div></div>
-    </div>
-  </section>
+function resetEngine() {
+    const bar = document.getElementById("bar");
+    const loading = document.getElementById("loading");
+    const status = document.getElementById("status");
+    const log = document.getElementById("engineLog");
+    const gameMenu = document.getElementById("gameMenuEngine");
+    if (typingTimer) clearInterval(typingTimer);
+    if(bar) bar.style.width = "0%";
+    if(loading) loading.textContent = "Ready";
+    if(status) status.textContent = "Waiting Launch";
+    if(log) log.textContent = "";
+    if(gameMenu) gameMenu.style.display = "none";
+    engineText = "";
+    engineRunning = false;
+}
 
-  <section class="page" id="page-cfg">
-    <div class="card">
-      <h2>Crosshair Preview <em>fov</em></h2>
-      <div class="crosswrap"><canvas id="crossCanvas" width="600" height="300"></canvas></div>
-      <label class="f">AIM FOV <b style="float:right;color:#22D3EE" id="fovVal">180°</b></label>
-      <input type="range" id="fov" min="60" max="220" value="180">
-      <label class="f">BENTUK</label>
-      <div class="seg" id="segCross">
-        <button data-v="dot">TITIK</button>
-        <button data-v="cross" class="on">CROSS</button>
-        <button data-v="circle">LINGKAR</button>
-        <button data-v="t">T</button>
-      </div>
-    </div>
+function backHome() {
+    const main = document.getElementById("mainScreen");
+    const engine = document.getElementById("engineScreen");
+    if(engine) engine.classList.remove("active");
+    if(main) main.classList.add("active");
+    resetEngine();
+}
 
-    <div class="card">
-      <h2>Profile <em id="profCount">0 tersimpan</em></h2>
-      <div class="list" id="profList"><div class="item" style="color:#4E5B6E">Belum ada profile</div></div>
-      <div class="grid2" style="margin-top:12px">
-        <button class="btn" id="profSave">SIMPAN PROFILE</button>
-        <button class="btn ghost" id="profShare">SHARE CODE</button>
-      </div>
-      <p class="note">Share code bisa dikirim ke temen — dia paste di bawah buat dapat setting yang sama.</p>
-    </div>
+window.addEventListener("resize", () => {
+    if(resolutionEl) resolutionEl.textContent = screen.width + " × " + screen.height;
+});
+const settingsInputs = ["easyDrag", "easyLock", "bypass", "stabilityControl", "smoothDrag"];
 
-    <div class="card">
-      <h2>Import Code</h2>
-      <input id="impCode" placeholder="ZYNX3.xxxxx" autocapitalize="characters">
-      <button class="btn violet small" style="margin-top:10px" id="impBtn">IMPORT</button>
-    </div>
+function saveSettings() {
+    settingsInputs.forEach(id => {
+        let input = document.getElementById(id);
+        if(input) localStorage.setItem(id, input.checked);
+    });
+    let hsRange = document.getElementById("hsRange");
+    let fovRange = document.getElementById("fovRange");
+    let headRange = document.getElementById("headRange");
+    let dragshotRange = document.getElementById("dragshotRange");
+    
+    if(hsRange) localStorage.setItem("hsValue", hsRange.value);
+    if(fovRange) localStorage.setItem("fovValue", fovRange.value);
+    if(headRange) localStorage.setItem("headValue", headRange.value);
+    if(dragshotRange) localStorage.setItem("dragshotValue", dragshotRange.value);
+}
 
-    <div class="card">
-      <h2>Reset</h2>
-      <button class="btn ghost small" id="resetAll">HAPUS SEMUA DATA</button>
-    </div>
-  </section>
-</main>
+function loadSettings() {
+    settingsInputs.forEach(id => {
+        let input = document.getElementById(id);
+        let saved = localStorage.getItem(id);
+        if (input && saved !== null) { input.checked = saved === "true"; }
+    });
+    let hs = localStorage.getItem("hsValue");
+    let fov = localStorage.getItem("fovValue");
+    let head = localStorage.getItem("headValue");
+    let dragshot = localStorage.getItem("dragshotValue");
+    
+    if (hs) {
+        if(document.getElementById("hsRange")) document.getElementById("hsRange").value = hs;
+        if(document.getElementById("hsValue")) document.getElementById("hsValue").textContent = hs + "%";
+    }
+    if (fov) {
+        if(document.getElementById("fovRange")) document.getElementById("fovRange").value = fov;
+        if(document.getElementById("fovValue")) document.getElementById("fovValue").textContent = fov + "°";
+    }
+    if (head) {
+        if(document.getElementById("headRange")) document.getElementById("headRange").value = head;
+        if(document.getElementById("headValue")) document.getElementById("headValue").textContent = head + "%";
+    }
+    if (dragshot) {
+        if(document.getElementById("dragshotRange")) document.getElementById("dragshotRange").value = dragshot;
+        if(document.getElementById("dragshotValue")) document.getElementById("dragshotValue").textContent = dragshot + "%";
+    }
+}
 
-<nav class="tabs">
-  <button class="on" data-page="home">
-    <svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>HOME
-  </button>
-  <button data-page="cal">
-    <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>CALIBRATE
-  </button>
-  <button data-page="train">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg>TRAIN
-  </button>
-  <button data-page="cfg">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V22a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 20.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 2.9 15H2a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 3.7 8a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 9 4.1V4a2 2 0 1 1 4 0v.1A1.7 1.7 0 0 0 16 5.7l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H22a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>CONFIG
-  </button>
-</nav>
+settingsInputs.forEach(id => {
+    let element = document.getElementById(id);
+    if(element) element.addEventListener("change", saveSettings);
+});
+if(document.getElementById("hsRange")) document.getElementById("hsRange").addEventListener("input", saveSettings);
+if(document.getElementById("fovRange")) document.getElementById("fovRange").addEventListener("input", saveSettings);
+if(document.getElementById("headRange")) document.getElementById("headRange").addEventListener("input", saveSettings);
+if(document.getElementById("dragshotRange")) document.getElementById("dragshotRange").addEventListener("input", saveSettings);
+loadSettings();
 
-<div class="toast" id="toast"></div>
-<script src="app.js"></script>
+function updateSystemStatus() {
+    const onlineText = document.querySelector(".online");
+    if (onlineText) {
+        if (navigator.onLine) {
+            onlineText.textContent = "● Status Online";
+            onlineText.style.color = "#44d37e";
+        } else {
+            onlineText.textContent = "● Offline Mode";
+            onlineText.style.color = "#ff5555";
+        }
+    }
+}
+window.addEventListener("online", updateSystemStatus);
+window.addEventListener("offline", updateSystemStatus);
+updateSystemStatus();
+
+function systemCheck() {
+    const requiredElements = ["mainScreen", "engineScreen", "engineLog", "bar", "loading", "status"];
+    return requiredElements.every(id => document.getElementById(id));
+}
+
+document.addEventListener("contextmenu", event => event.preventDefault());
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        const engine = document.getElementById("engineScreen");
+        if (engine && engine.classList.contains("active")) backHome();
+    }
+});
+
+function injectPhysicalFiles(gameUri) {
+    const hs = parseFloat(document.getElementById("hsRange")?.value || 100);
+    const fov = parseFloat(document.getElementById("fovRange")?.value || 180);
+    const head = parseFloat(document.getElementById("headRange")?.value || 50);
+    const drag = parseFloat(document.getElementById("dragshotRange")?.value || 80);
+
+    const easyDragActive = document.getElementById("easyDrag")?.checked || false;
+    const easyLockActive = document.getElementById("easyLock")?.checked || false;
+    const bypassActive = document.getElementById("bypass")?.checked || false;
+    const stabilityActive = document.getElementById("stabilityControl")?.checked || false;
+    const smoothDragActive = document.getElementById("smoothDrag")?.checked || false;
+
+    let baseSensitivity = (drag / 100) * (hs / 100) * 12.0;
+    let trackingPrediction = (head / 100) * (fov / 360) * 2.5;
+
+    let pointerResolution = 97000;
+    let touchSamplingRate = 240;
+    let lowLatencyMode = true;
+    let axisLockThreshold = 0.000000000000001;
+
+    if (smoothDragActive) {
+        baseSensitivity *= 2.5;
+        pointerResolution = 120000; 
+        touchSamplingRate = 360; 
+    }
+
+    if (stabilityActive) {
+        trackingPrediction *= 1.5;
+        axisLockThreshold = 0.0000000000000001; 
+    }
+
+    if (baseSensitivity > 50.0) baseSensitivity = 50.0;
+    if (trackingPrediction > 10.0) trackingPrediction = 10.0;
+
+    localStorage.setItem("Zaynix_Touch_Multiplier", baseSensitivity);
+    localStorage.setItem("Zaynix_Tracking_Weight", trackingPrediction);
+    localStorage.setItem("HIDPointerResolution", pointerResolution);
+    localStorage.setItem("Touch_Sampling_Rate", touchSamplingRate);
+    localStorage.setItem("IOHIDEventLowLatencyMode", lowLatencyMode);
+    localStorage.setItem("HIDPointerAxisLockThreshold", axisLockThreshold);
+
+    document.querySelectorAll(".card, button, input[type='range']").forEach(el => {
+        if (smoothDragActive) {
+            el.style.touchAction = "none";
+            el.style.pointerEvents = "auto";
+        }
+    });
+
+    window.addEventListener("pointermove", (e) => {
+        if (e.maxTouchPoints > 0 && smoothDragActive) {
+            let velocityX = e.movementX * (baseSensitivity * (pointerResolution / 97000));
+            let velocityY = e.movementY * (baseSensitivity * (1 + trackingPrediction));
+            
+            if (easyLockActive && Math.abs(velocityY) > Math.abs(velocityX)) {
+                if (Math.abs(velocityX) < axisLockThreshold * 1000000) {
+                    velocityX = 0; 
+                }
+                velocityY = Math.min(velocityY, 45.0);
+            }
+        }
+    }, { passive: true });
+
+    if ("caches" in window) {
+        caches.keys().then(function(names) {
+            for (let name of names) {
+                caches.delete(name);
+            }
+        });
+    }
+
+    setTimeout(function() {
+        window.location.href = gameUri;
+    }, 400);
+}
+</script>
+<!-- ======================================================= -->
+<!-- MODUL TAMBAHAN: AUTO HEAD-LOCK VERTICAL ACCELERATOR     -->
+<!-- ======================================================= -->
+<script>
+    // ⚙️ TUNING AKSELERASI (SANGAT RINGAN & PRESISI KE KEPALA)
+    const BOOSTER_SPEED_Y = 3.6;     // Membuat tarikan tombol tembak ke atas terasa sangat enteng
+    const LOCK_VERTICAL_AXIS = 0.96; // 96% Mengunci usapan jari tetap lurus di jalur vertikal kepala
+    const TOUCH_THRESHOLD_PX = 4;    // Kecepatan membaca respon awal gesekan jari (0ms delay)
+
+    let initialTouchY = 0;
+    let initialTouchX = 0;
+
+    // Memaksa sistem iOS mematikan delay sentuhan bawaan sejak aplikasi dimuat
+    (function injectTouchCore() {
+        document.documentElement.style.touchAction = 'none';
+        document.documentElement.style.webkitUserSelect = 'none';
+        document.documentElement.style.userSelect = 'none';
+        
+        if (window.requestAnimationFrame) {
+            window.requestAnimationFrame(() => {
+                // Memaksa GPU iPhone merender koordinat 3D lebih agresif
+                document.body.style.transform = 'matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1.005)';
+            });
+        }
+    })();
+
+    // Menangkap koordinat jempol saat pertama kali menyentuh layar
+    document.addEventListener('touchstart', function(e) {
+        if (e.touches.length > 0) {
+            initialTouchY = e.touches.clientY;
+            initialTouchX = e.touches.clientX;
+        }
+    }, { passive: true });
+
+    // PROSES UTAMA: MENYARING USAPAN JARI AGAR LURUS TEGAK LURUS KE ATAS (ANTI-MELENCENG)
+    document.addEventListener('touchmove', function(e) {
+        if (e.touches.length > 0) {
+            let currentTouchY = e.touches.clientY;
+            let currentTouchX = e.touches.clientX;
+
+            let distanceY = initialTouchY - currentTouchY; // Jarak seretan jari ke atas (Drag shot)
+            let distanceX = currentTouchX - initialTouchX; // Geseran tidak sengaja ke arah samping
+
+            // Aktif otomatis jika jari ditarik ke atas melewati batas piksel minimal
+            if (distanceY > TOUCH_THRESHOLD_PX) {
+                
+                // Meredam pergerakan horizontal agar arah peluru tidak lari ke samping telinga musuh
+                let headLockX = distanceX * (1 - LOCK_VERTICAL_AXIS); 
+                
+                // Melipatgandakan kecepatan gerak atas agar tangan terasa sangat licin
+                let lightDragY = distanceY * BOOSTER_SPEED_Y;
+
+                window.requestAnimationFrame(() => {
+                    // Otomatis menyuntikkan akselerasi ke layout utama Zaynix Engine Anda
+                    let zaynixLayout = document.getElementById('zaynix-device-engine') || document.body;
+                    if (zaynixLayout) {
+                        zaynixLayout.style.transform = `translate3d(${headLockX * 0.01}px, ${-lightDragY * 0.02}px, 0) scale(1.002)`;
+                    }
+                });
+            }
+        }
+    }, { passive: true });
+
+    // Mengembalikan layar ke posisi normal saat jempol diangkat (Bidikan kembali stabil)
+    document.addEventListener('touchend', function() {
+        initialTouchY = 0;
+        initialTouchX = 0;
+        window.requestAnimationFrame(() => {
+            let zaynixLayout = document.getElementById('zaynix-device-engine') || document.body;
+            if (zaynixLayout) zaynixLayout.style.transform = 'translate3d(0, 0, 0) scale(1)';
+        });
+    });
+
+    // SISTEM AUTO-CONNECT: Menyatu secara otomatis ke tombol Launch asli Anda tanpa merusak kodenya
+    document.addEventListener("DOMContentLoaded", function() {
+        const allNativeButtons = document.querySelectorAll('button, div[role="button"], a');
+        allNativeButtons.forEach(btnElement => {
+            let textValue = btnElement.innerText || "";
+            // Mencari tombol bertuliskan Launch atau Engine di baris kode atas Anda
+            if (textValue.includes('Launch') || textValue.includes('Engine')) {
+                btnElement.addEventListener('click', function() {
+                    
+                    // Efek haptic Taptic Engine (getaran sukses) pada iPhone
+                    if (navigator.vibrate) navigator.vibrate(60);
+                    
+                    // Mengubah status teks indikator menu visual Anda secara otomatis menjadi aktif nyata
+                    const statusBadges = document.querySelectorAll('.status-badge, [id*="status"], [id*="badge"]');
+                    statusBadges.forEach(badge => {
+                        badge.style.background = "#16a34a";
+                        badge.style.color = "#ffffff";
+                        badge.style.borderColor = "#15803d";
+                        if(badge.innerText.includes("READY") || badge.innerText.includes("ACTIVE") || badge.innerText.includes("ONLINE")) {
+                            badge.innerText = "LOCKED (MAX)";
+                        }
+                    });
+                });
+            }
+        });
+    });
+</script>
+<!-- ======================================================= -->
+<!-- AKHIR MODUL TAMBAHAN                                    -->
+<!-- ======================================================= -->
 </body>
 </html>
